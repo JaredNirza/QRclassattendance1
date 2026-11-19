@@ -17,7 +17,7 @@ class RosterScreen extends StatefulWidget {
 
 class _RosterScreenState extends State<RosterScreen> {
   final TextEditingController _searchController = TextEditingController();
-  String _filterStatus = 'All'; // 'All', 'Present', 'Absent'
+  String _filterStatus = 'All';
   String _searchQuery = '';
 
   @override
@@ -30,6 +30,7 @@ class _RosterScreenState extends State<RosterScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.cardContainer,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text(
           'Delete Student Record?',
@@ -39,22 +40,34 @@ class _RosterScreenState extends State<RosterScreen> {
           ),
         ),
         content: Text(
-          'Remove ${student.fullName} from roster? This will permanently delete their records.',
-          style: const TextStyle(fontSize: 14, height: 1.4),
+          'Remove ${student.fullName} from roster? This will permanently update attendance history.',
+          style: const TextStyle(
+            fontSize: 14,
+            height: 1.4,
+            color: AppColors.textDark,
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+            child: const Text(
+              'Cancel',
+              style: TextStyle(color: AppColors.textMuted),
+            ),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.danger,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
             onPressed: () async {
               Navigator.pop(ctx);
-              final provider = Provider.of<AttendanceProvider>(context, listen: false);
+              final provider = Provider.of<AttendanceProvider>(
+                context,
+                listen: false,
+              );
               await provider.deleteStudent(student.id);
 
               if (context.mounted) {
@@ -66,7 +79,13 @@ class _RosterScreenState extends State<RosterScreen> {
                 );
               }
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            child: const Text(
+              'Delete',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
         ],
       ),
@@ -81,25 +100,30 @@ class _RosterScreenState extends State<RosterScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: const Icon(Icons.arrow_back, color: AppColors.textDark),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Class Roster & Records',
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.textDark,
             fontSize: 18,
             fontWeight: FontWeight.w800,
           ),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.person_add_alt_1, color: AppColors.secondaryAccent),
+            icon: const Icon(
+              Icons.person_add_alt_1,
+              color: AppColors.primaryButton,
+            ),
             tooltip: 'Add Student',
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const RegistrationScreen()),
+                MaterialPageRoute(
+                  builder: (context) => const RegistrationScreen(),
+                ),
               );
             },
           ),
@@ -113,7 +137,8 @@ class _RosterScreenState extends State<RosterScreen> {
             // Apply search filter and status filter
             final filtered = allStudents.where((student) {
               final query = _searchQuery.toLowerCase();
-              final matchesQuery = query.isEmpty ||
+              final matchesQuery =
+                  query.isEmpty ||
                   student.fullName.toLowerCase().contains(query) ||
                   student.id.toLowerCase().contains(query) ||
                   student.course.toLowerCase().contains(query);
@@ -141,14 +166,23 @@ class _RosterScreenState extends State<RosterScreen> {
                             _searchQuery = val.trim();
                           });
                         },
-                        style: const TextStyle(color: Colors.white),
+                        style: const TextStyle(color: AppColors.textDark),
                         decoration: InputDecoration(
                           hintText: 'Search by Student ID or Name...',
-                          hintStyle: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 13),
-                          prefixIcon: const Icon(Icons.search, color: Colors.white70),
+                          hintStyle: const TextStyle(
+                            color: AppColors.textSubtle,
+                            fontSize: 13,
+                          ),
+                          prefixIcon: const Icon(
+                            Icons.search,
+                            color: AppColors.textMuted,
+                          ),
                           suffixIcon: _searchQuery.isNotEmpty
                               ? IconButton(
-                                  icon: const Icon(Icons.clear, color: Colors.white70),
+                                  icon: const Icon(
+                                    Icons.clear,
+                                    color: AppColors.textMuted,
+                                  ),
                                   onPressed: () {
                                     _searchController.clear();
                                     setState(() {
@@ -158,19 +192,29 @@ class _RosterScreenState extends State<RosterScreen> {
                                 )
                               : null,
                           filled: true,
-                          fillColor: const Color(0xFF4A2574),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          fillColor: AppColors.cardContainer,
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
-                            borderSide: BorderSide(color: Colors.white.withOpacity(0.15)),
+                            borderSide: const BorderSide(
+                              color: AppColors.pastelLilac,
+                            ),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
-                            borderSide: BorderSide(color: Colors.white.withOpacity(0.15)),
+                            borderSide: const BorderSide(
+                              color: AppColors.pastelLilac,
+                            ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
-                            borderSide: const BorderSide(color: AppColors.secondaryAccent, width: 1.5),
+                            borderSide: const BorderSide(
+                              color: AppColors.primaryButton,
+                              width: 1.8,
+                            ),
                           ),
                         ),
                       ),
@@ -183,9 +227,17 @@ class _RosterScreenState extends State<RosterScreen> {
                           children: [
                             _buildFilterChip('All', allStudents.length),
                             const SizedBox(width: 8),
-                            _buildFilterChip('Present', provider.presentToday, color: AppColors.success),
+                            _buildFilterChip(
+                              'Present',
+                              provider.presentToday,
+                              color: AppColors.success,
+                            ),
                             const SizedBox(width: 8),
-                            _buildFilterChip('Absent', provider.absentCount, color: AppColors.danger),
+                            _buildFilterChip(
+                              'Absent',
+                              provider.absentCount,
+                              color: AppColors.danger,
+                            ),
                           ],
                         ),
                       ),
@@ -200,19 +252,20 @@ class _RosterScreenState extends State<RosterScreen> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(
+                              const Icon(
                                 Icons.people_outline,
                                 size: 54,
-                                color: Colors.white.withOpacity(0.3),
+                                color: AppColors.pastelLilac,
                               ),
                               const SizedBox(height: 12),
                               Text(
                                 _searchQuery.isNotEmpty
                                     ? 'No students match "$_searchQuery"'
                                     : 'No students enrolled yet.',
-                                style: TextStyle(
-                                  color: Colors.white.withOpacity(0.6),
+                                style: const TextStyle(
+                                  color: AppColors.textMuted,
                                   fontSize: 14,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                               if (_searchQuery.isEmpty) ...[
@@ -221,14 +274,20 @@ class _RosterScreenState extends State<RosterScreen> {
                                   onPressed: () {
                                     Navigator.push(
                                       context,
-                                      MaterialPageRoute(builder: (context) => const RegistrationScreen()),
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const RegistrationScreen(),
+                                      ),
                                     );
                                   },
-                                  icon: const Icon(Icons.add, color: Color(0xFF371B54)),
+                                  icon: const Icon(
+                                    Icons.add,
+                                    color: AppColors.textDark,
+                                  ),
                                   label: const Text(
                                     'Register First Student',
                                     style: TextStyle(
-                                      color: Color(0xFF371B54),
+                                      color: AppColors.textDark,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -245,29 +304,38 @@ class _RosterScreenState extends State<RosterScreen> {
                           itemCount: filtered.length,
                           itemBuilder: (context, index) {
                             final student = filtered[index];
-                            final isPresent = provider.isStudentPresentToday(student.id);
+                            final isPresent = provider.isStudentPresentToday(
+                              student.id,
+                            );
 
                             return Container(
                               margin: const EdgeInsets.only(bottom: 12),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF4A2574),
+                                color: AppColors.cardContainer,
                                 borderRadius: BorderRadius.circular(18),
                                 border: Border.all(
                                   color: isPresent
-                                      ? AppColors.success.withOpacity(0.4)
-                                      : Colors.white.withOpacity(0.12),
+                                      ? AppColors.success.withValues(
+                                          alpha: 0.35,
+                                        )
+                                      : AppColors.pastelLilac,
                                   width: 1.2,
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.2),
-                                    blurRadius: 8,
+                                    color: AppColors.primaryButton.withValues(
+                                      alpha: 0.06,
+                                    ),
+                                    blurRadius: 10,
                                     offset: const Offset(0, 3),
                                   ),
                                 ],
                               ),
                               child: ListTile(
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 8,
+                                ),
                                 leading: _buildAvatar(student),
                                 title: Row(
                                   children: [
@@ -277,25 +345,29 @@ class _RosterScreenState extends State<RosterScreen> {
                                         style: const TextStyle(
                                           fontWeight: FontWeight.w800,
                                           fontSize: 15,
-                                          color: Colors.white,
+                                          color: AppColors.textDark,
                                         ),
                                       ),
                                     ),
                                     Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 3,
+                                      ),
                                       decoration: BoxDecoration(
-                                        color: (isPresent ? AppColors.success : AppColors.danger).withOpacity(0.2),
+                                        color: isPresent
+                                            ? AppColors.successPastel
+                                            : AppColors.dangerPastel,
                                         borderRadius: BorderRadius.circular(8),
-                                        border: Border.all(
-                                          color: (isPresent ? AppColors.success : AppColors.danger).withOpacity(0.5),
-                                        ),
                                       ),
                                       child: Text(
                                         isPresent ? 'Present' : 'Absent',
                                         style: TextStyle(
-                                          fontSize: 10,
+                                          fontSize: 11,
                                           fontWeight: FontWeight.w800,
-                                          color: isPresent ? AppColors.success : const Color(0xFFF87171),
+                                          color: isPresent
+                                              ? AppColors.success
+                                              : AppColors.danger,
                                         ),
                                       ),
                                     ),
@@ -310,15 +382,15 @@ class _RosterScreenState extends State<RosterScreen> {
                                       style: const TextStyle(
                                         fontSize: 12,
                                         color: AppColors.textMuted,
-                                        fontWeight: FontWeight.w500,
+                                        fontWeight: FontWeight.w600,
                                       ),
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
                                       student.email,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                         fontSize: 11,
-                                        color: Colors.white.withOpacity(0.5),
+                                        color: AppColors.textSubtle,
                                       ),
                                     ),
                                   ],
@@ -328,13 +400,18 @@ class _RosterScreenState extends State<RosterScreen> {
                                   children: [
                                     // View Badge Button
                                     IconButton(
-                                      icon: const Icon(Icons.badge_outlined, color: AppColors.secondaryAccent, size: 22),
+                                      icon: const Icon(
+                                        Icons.badge_outlined,
+                                        color: AppColors.primaryButton,
+                                        size: 22,
+                                      ),
                                       tooltip: 'View Badge',
                                       onPressed: () {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                            builder: (context) => BadgeScreen(student: student),
+                                            builder: (context) =>
+                                                BadgeScreen(student: student),
                                           ),
                                         );
                                       },
@@ -342,9 +419,14 @@ class _RosterScreenState extends State<RosterScreen> {
 
                                     // Drop / Delete Action Button
                                     IconButton(
-                                      icon: const Icon(Icons.delete_outline_rounded, color: Color(0xFFF87171), size: 22),
+                                      icon: const Icon(
+                                        Icons.delete_outline_rounded,
+                                        color: AppColors.danger,
+                                        size: 22,
+                                      ),
                                       tooltip: 'Remove from Roster',
-                                      onPressed: () => _confirmDelete(context, student),
+                                      onPressed: () =>
+                                          _confirmDelete(context, student),
                                     ),
                                   ],
                                 ),
@@ -362,7 +444,9 @@ class _RosterScreenState extends State<RosterScreen> {
   }
 
   Widget _buildAvatar(Student student) {
-    if (student.photoPath.isNotEmpty && !kIsWeb && File(student.photoPath).existsSync()) {
+    if (student.photoPath.isNotEmpty &&
+        !kIsWeb &&
+        File(student.photoPath).existsSync()) {
       return ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: SizedBox(
@@ -377,17 +461,19 @@ class _RosterScreenState extends State<RosterScreen> {
       width: 44,
       height: 44,
       decoration: BoxDecoration(
-        color: AppColors.primaryButton.withOpacity(0.3),
+        color: AppColors.cardPastel,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.secondaryAccent.withOpacity(0.4)),
+        border: Border.all(color: AppColors.pastelLilac),
       ),
       child: Center(
         child: Text(
-          student.firstName.isNotEmpty ? student.firstName[0].toUpperCase() : 'S',
+          student.firstName.isNotEmpty
+              ? student.firstName[0].toUpperCase()
+              : 'S',
           style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w800,
-            color: Colors.white,
+            color: AppColors.primaryButton,
           ),
         ),
       ),
@@ -396,7 +482,7 @@ class _RosterScreenState extends State<RosterScreen> {
 
   Widget _buildFilterChip(String label, int count, {Color? color}) {
     final isSelected = _filterStatus == label;
-    final themeColor = color ?? AppColors.secondaryAccent;
+    final themeColor = color ?? AppColors.primaryButton;
 
     return ChoiceChip(
       label: Text('$label ($count)'),
@@ -408,15 +494,15 @@ class _RosterScreenState extends State<RosterScreen> {
           });
         }
       },
-      selectedColor: themeColor.withOpacity(0.25),
-      backgroundColor: const Color(0xFF4A2574),
+      selectedColor: themeColor.withValues(alpha: 0.18),
+      backgroundColor: AppColors.cardContainer,
       side: BorderSide(
-        color: isSelected ? themeColor : Colors.white.withOpacity(0.15),
+        color: isSelected ? themeColor : AppColors.pastelLilac,
         width: 1.2,
       ),
       labelStyle: TextStyle(
-        color: isSelected ? Colors.white : Colors.white70,
-        fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
+        color: isSelected ? themeColor : AppColors.textDark,
+        fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
         fontSize: 12,
       ),
     );

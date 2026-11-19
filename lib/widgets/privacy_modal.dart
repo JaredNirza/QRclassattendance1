@@ -4,10 +4,7 @@ import '../core/configs/theme/app_colors.dart';
 class PrivacyModal extends StatefulWidget {
   final VoidCallback onAccept;
 
-  const PrivacyModal({
-    super.key,
-    required this.onAccept,
-  });
+  const PrivacyModal({super.key, required this.onAccept});
 
   @override
   State<PrivacyModal> createState() => _PrivacyModalState();
@@ -56,7 +53,7 @@ class _PrivacyModalState extends State<PrivacyModal> {
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.35),
+              color: Colors.black.withValues(alpha: 0.35),
               blurRadius: 25,
               offset: const Offset(0, 10),
             ),
@@ -98,10 +95,7 @@ class _PrivacyModalState extends State<PrivacyModal> {
                   const SizedBox(height: 4),
                   Text(
                     'Please read carefully and scroll to the bottom to continue.',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
                 ],
               ),
@@ -112,7 +106,10 @@ class _PrivacyModalState extends State<PrivacyModal> {
             // Scrollable Legal Terms Box
             Expanded(
               child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                margin: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF8F9FA),
@@ -122,7 +119,7 @@ class _PrivacyModalState extends State<PrivacyModal> {
                 child: RawScrollbar(
                   controller: _scrollController,
                   thumbVisibility: true,
-                  thumbColor: AppColors.primaryButton.withOpacity(0.5),
+                  thumbColor: AppColors.primaryButton.withValues(alpha: 0.5),
                   radius: const Radius.circular(8),
                   thickness: 6,
                   child: SingleChildScrollView(
@@ -163,7 +160,11 @@ class _PrivacyModalState extends State<PrivacyModal> {
                           ),
                           child: const Row(
                             children: [
-                              Icon(Icons.check_circle_outline, size: 16, color: AppColors.primaryButton),
+                              Icon(
+                                Icons.check_circle_outline,
+                                size: 16,
+                                color: AppColors.primaryButton,
+                              ),
                               SizedBox(width: 8),
                               Expanded(
                                 child: Text(
@@ -217,7 +218,7 @@ class _PrivacyModalState extends State<PrivacyModal> {
                           child: Padding(
                             padding: const EdgeInsets.only(top: 8),
                             child: Text(
-                              'I have read and fully understand the Data Privacy Act of 2012 (RA 10173) provisions above. I hereby give my consent for the College of Information Technology Education (CITE) and AITES to collect, process, and store my personal information for the sole purpose of classroom attendance and registration.',
+                              'I have read and fully understand the Data Privacy Act of 2012 (RA 10173) provisions above. I hereby give my consent for the College of Information Technology Education (CITE) to collect, process, and store my personal information for the sole purpose of classroom attendance and registration.',
                               style: TextStyle(
                                 fontSize: 11,
                                 height: 1.35,
@@ -239,7 +240,7 @@ class _PrivacyModalState extends State<PrivacyModal> {
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFFD97706), // Amber warning
+                          color: AppColors.warning,
                         ),
                       ),
                     ),

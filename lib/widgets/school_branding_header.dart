@@ -3,59 +3,53 @@ import '../core/configs/theme/app_colors.dart';
 
 class SchoolBrandingHeader extends StatelessWidget {
   final bool compact;
+  final bool onDark;
 
-  // Easy PNG logo configuration:
-  // Place your PNG files in assets/images/ with these exact names:
-  // 1. School Logo: assets/images/school_logo.png
-  // 2. CITE Logo: assets/images/cite_logo.png
-  // 3. AITES Logo: assets/images/aites_logo.png
   static const String schoolLogoPath = 'assets/images/school_logo.png';
   static const String citeLogoPath = 'assets/images/cite_logo.png';
-  static const String aitesLogoPath = 'assets/images/aites_logo.png';
 
   const SchoolBrandingHeader({
     super.key,
     this.compact = false,
+    this.onDark = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final logoSize = compact ? 42.0 : 54.0;
+    final logoSize = compact ? 44.0 : 56.0;
+    final titleColor = onDark ? Colors.white : AppColors.textDark;
+    final deptColor = onDark
+        ? Colors.white.withValues(alpha: 0.95)
+        : AppColors.textMuted;
+    final badgeBg = onDark
+        ? Colors.white.withValues(alpha: 0.1)
+        : AppColors.pastelLilac.withValues(alpha: 0.6);
+    final badgeText = onDark ? Colors.white70 : AppColors.textDark;
 
     return Column(
       children: [
-        // 3 Logos Row: CITE, School Logo, AITES
+        // Logos Row: JMCFI School Crest & CITE Department Emblem
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            // JMCFI School Logo
+            _buildLogoItem(
+              assetPath: schoolLogoPath,
+              fallbackLabel: 'JMCFI',
+              fallbackIcon: Icons.school_rounded,
+              fallbackColor: const Color(0xFF2E7D32),
+              size: logoSize + 4,
+              isCenter: true,
+            ),
+            const SizedBox(width: 18),
+
             // CITE Department Logo
             _buildLogoItem(
               assetPath: citeLogoPath,
               fallbackLabel: 'CITE',
               fallbackIcon: Icons.computer_rounded,
-              fallbackColor: const Color(0xFF1E88E5), // Blue accent for CITE
-              size: logoSize,
-            ),
-            const SizedBox(width: 16),
-
-            // JMCFI School Logo (Center)
-            _buildLogoItem(
-              assetPath: schoolLogoPath,
-              fallbackLabel: 'JMCFI',
-              fallbackIcon: Icons.school_rounded,
-              fallbackColor: const Color(0xFF2E7D32), // Green accent for School
-              size: logoSize + 8,
-              isCenter: true,
-            ),
-            const SizedBox(width: 16),
-
-            // AITES Student Organization Logo
-            _buildLogoItem(
-              assetPath: aitesLogoPath,
-              fallbackLabel: 'AITES',
-              fallbackIcon: Icons.groups_rounded,
-              fallbackColor: const Color(0xFF8E24AA), // Purple accent for AITES
-              size: logoSize,
+              fallbackColor: const Color(0xFF1E88E5),
+              size: logoSize + 4,
             ),
           ],
         ),
@@ -68,7 +62,7 @@ class SchoolBrandingHeader extends StatelessWidget {
           style: TextStyle(
             fontSize: compact ? 15 : 20,
             fontWeight: FontWeight.w800,
-            color: Colors.white,
+            color: titleColor,
             letterSpacing: 0.8,
             height: 1.2,
             fontFamily: 'serif',
@@ -83,38 +77,29 @@ class SchoolBrandingHeader extends StatelessWidget {
           style: TextStyle(
             fontSize: compact ? 12 : 14,
             fontWeight: FontWeight.w700,
-            color: Colors.white.withValues(alpha: 0.95),
+            color: deptColor,
             letterSpacing: 0.3,
           ),
         ),
-        const SizedBox(height: 2),
-
-        // Student Organization (AITES)
-        const Text(
-          'Association of Information Technology Education Students (AITES)',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.w500,
-            color: AppColors.secondaryAccent,
-            letterSpacing: 0.2,
-          ),
-        ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
 
         // Academic Year & System Subtitle
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.1),
+            color: badgeBg,
             borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: onDark ? Colors.white12 : AppColors.pastelLilac,
+              width: 1,
+            ),
           ),
-          child: const Text(
+          child: Text(
             'Classroom QR Attendance System • AY 2026-2027',
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: Colors.white70,
+              color: badgeText,
               letterSpacing: 0.5,
             ),
           ),
@@ -138,13 +123,13 @@ class SchoolBrandingHeader extends StatelessWidget {
         color: Colors.white,
         shape: BoxShape.circle,
         border: Border.all(
-          color: isCenter ? const Color(0xFF4CAF50) : AppColors.secondaryAccent,
+          color: isCenter ? const Color(0xFF4CAF50) : AppColors.primaryButton,
           width: isCenter ? 2.0 : 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.25),
-            blurRadius: 6,
+            color: Colors.black.withValues(alpha: 0.08),
+            blurRadius: 8,
             offset: const Offset(0, 3),
           ),
         ],
@@ -154,7 +139,6 @@ class SchoolBrandingHeader extends StatelessWidget {
         assetPath,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) {
-          // Clean fallback badge if the user hasn't added the .png file yet
           return Container(
             color: Colors.white,
             padding: const EdgeInsets.all(4),

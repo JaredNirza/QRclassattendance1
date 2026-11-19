@@ -13,7 +13,7 @@ class SummaryCard extends StatelessWidget {
     required this.title,
     required this.value,
     required this.icon,
-    this.accentColor = AppColors.secondaryAccent,
+    this.accentColor = AppColors.primaryButton,
     this.subtitle,
   });
 
@@ -23,16 +23,16 @@ class SummaryCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
       decoration: BoxDecoration(
         color: AppColors.cardContainer,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: accentColor.withValues(alpha: 0.25),
-          width: 1.2,
+          color: accentColor.withValues(alpha: 0.35),
+          width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.2),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            color: accentColor.withValues(alpha: 0.12),
+            blurRadius: 16,
+            offset: const Offset(0, 5),
           ),
         ],
       ),
@@ -49,16 +49,12 @@ class SummaryCard extends StatelessWidget {
                   color: accentColor.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  icon,
-                  size: 20,
-                  color: accentColor,
-                ),
+                child: Icon(icon, size: 20, color: accentColor),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.2),
+                  color: accentColor.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
@@ -66,7 +62,7 @@ class SummaryCard extends StatelessWidget {
                   style: TextStyle(
                     color: accentColor,
                     fontSize: 9,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w800,
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -79,7 +75,7 @@ class SummaryCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w900,
-              color: AppColors.textWhite,
+              color: AppColors.textDark,
               letterSpacing: -0.5,
             ),
           ),
@@ -90,7 +86,7 @@ class SummaryCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               fontSize: 12,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
               color: AppColors.textMuted,
             ),
           ),
@@ -98,9 +94,12 @@ class SummaryCard extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
               subtitle!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 10,
-                color: accentColor.withValues(alpha: 0.8),
+                color: accentColor,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],

@@ -22,40 +22,112 @@ class DashboardScreen extends StatelessWidget {
             return RefreshIndicator(
               color: AppColors.primaryButton,
               backgroundColor: Colors.white,
-              onRefresh: () => provider.loadData(),
+              onRefresh: () => provider.refresh(),
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 20),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 22,
+                  vertical: 20,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(height: 10),
 
-                    // Top School & Event Branding Header
+                    // Top School & Event Branding Header (in dark text for pastel theme)
                     const SchoolBrandingHeader(),
 
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 24),
+
+                    // Real-time Firestore Status Banner
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.cardContainer,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: AppColors.pastelLilac,
+                          width: 1.5,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.primaryButton.withValues(
+                              alpha: 0.06,
+                            ),
+                            blurRadius: 10,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 10,
+                            height: 10,
+                            decoration: const BoxDecoration(
+                              color: AppColors.success,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          const Expanded(
+                            child: Text(
+                              'Firebase Cloud Firestore • Live Sync Active',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppColors.textDark,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.successPastel,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: const Text(
+                              'ONLINE',
+                              style: TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w900,
+                                color: AppColors.success,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
 
                     // 3 Dynamic Summary Cards Row
                     Row(
                       children: [
                         Expanded(
                           child: SummaryCard(
-                            title: 'Total Enrolled',
+                            title: 'Enrolled',
                             value: provider.totalEnrolled.toString(),
                             icon: Icons.people_alt_rounded,
-                            accentColor: AppColors.secondaryAccent,
-                            subtitle: 'In SQLite',
+                            accentColor: AppColors.primaryButton,
+                            subtitle: 'In Firestore',
                           ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: SummaryCard(
-                            title: 'Present Today',
+                            title: 'Present',
                             value: provider.presentToday.toString(),
                             icon: Icons.check_circle_rounded,
                             accentColor: AppColors.success,
-                            subtitle: 'Active now',
+                            subtitle: 'Today',
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -71,7 +143,7 @@ class DashboardScreen extends StatelessWidget {
                       ],
                     ),
 
-                    const SizedBox(height: 36),
+                    const SizedBox(height: 32),
 
                     // Navigation Action 1: Register Student
                     ElevatedButton(
@@ -85,25 +157,32 @@ class DashboardScreen extends StatelessWidget {
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.secondaryAccent,
-                        foregroundColor: AppColors.primaryBackground,
+                        foregroundColor: AppColors.textDark,
                         padding: const EdgeInsets.symmetric(vertical: 18),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(18),
                         ),
-                        elevation: 4,
+                        elevation: 2,
+                        shadowColor: AppColors.secondaryAccent.withValues(
+                          alpha: 0.4,
+                        ),
                       ),
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.person_add_alt_1_rounded, size: 22, color: Color(0xFF371B54)),
+                          Icon(
+                            Icons.person_add_alt_1_rounded,
+                            size: 22,
+                            color: AppColors.textDark,
+                          ),
                           SizedBox(width: 10),
                           Text(
-                            'Register',
+                            'Register Student',
                             style: TextStyle(
-                              fontSize: 18,
+                              fontSize: 17,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF371B54),
-                              letterSpacing: 0.5,
+                              color: AppColors.textDark,
+                              letterSpacing: 0.3,
                             ),
                           ),
                         ],
@@ -128,22 +207,28 @@ class DashboardScreen extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 18),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(18),
-                          side: BorderSide(color: Colors.white.withOpacity(0.35), width: 1.2),
                         ),
-                        elevation: 4,
+                        elevation: 3,
+                        shadowColor: AppColors.primaryButton.withValues(
+                          alpha: 0.4,
+                        ),
                       ),
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.qr_code_scanner_rounded, size: 22, color: Colors.white),
+                          Icon(
+                            Icons.qr_code_scanner_rounded,
+                            size: 22,
+                            color: Colors.white,
+                          ),
                           SizedBox(width: 10),
                           Text(
-                            'Scanner',
+                            'QR Scanner',
                             style: TextStyle(
-                              fontSize: 18,
+                              fontSize: 17,
                               fontWeight: FontWeight.w800,
                               color: Colors.white,
-                              letterSpacing: 0.5,
+                              letterSpacing: 0.3,
                             ),
                           ),
                         ],
@@ -174,27 +259,37 @@ class DashboardScreen extends StatelessWidget {
                           ),
                         );
                       },
-                      icon: const Icon(Icons.table_chart_rounded, size: 18, color: AppColors.secondaryAccent),
+                      icon: const Icon(
+                        Icons.table_chart_rounded,
+                        size: 20,
+                        color: AppColors.primaryButton,
+                      ),
                       label: const Text(
                         'Class Roster & Records',
                         style: TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.secondaryAccent,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textDark,
                         ),
                       ),
                       style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        side: const BorderSide(color: Color(0xFF6C5CE7), width: 1.5),
+                        backgroundColor: AppColors.cardContainer,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        side: const BorderSide(
+                          color: AppColors.pastelLilac,
+                          width: 1.8,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
+                        elevation: 1,
+                        shadowColor: Colors.black.withValues(alpha: 0.05),
                       ),
                     ),
 
                     const SizedBox(height: 12),
 
-                    // Navigation Action 4: Lab Activity 1 - Service Catalog & API
+                    // Navigation Action 4: Service Catalog (JSON REST API)
                     ElevatedButton.icon(
                       onPressed: () {
                         Navigator.push(
@@ -204,35 +299,42 @@ class DashboardScreen extends StatelessWidget {
                           ),
                         );
                       },
-                      icon: const Icon(Icons.storefront_rounded, size: 18, color: Color(0xFF371B54)),
+                      icon: const Icon(
+                        Icons.storefront_rounded,
+                        size: 20,
+                        color: AppColors.textDark,
+                      ),
                       label: const Text(
                         'CITE Service Catalog (API)',
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF371B54),
+                          color: AppColors.textDark,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFE8DEF8),
-                        padding: const EdgeInsets.symmetric(vertical: 15),
+                        backgroundColor: AppColors.pastelLilac,
+                        foregroundColor: AppColors.textDark,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
+                        elevation: 1,
                       ),
                     ),
 
                     const SizedBox(height: 36),
 
                     // Footer branding
-                    Center(
+                    const Center(
                       child: Text(
-                        'College of Information Technology Education • AITES • QR Attendance',
+                        'College of Information Technology Education • QR Attendance',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 11,
-                          color: Colors.white.withValues(alpha: 0.5),
+                          color: AppColors.textMuted,
                           letterSpacing: 0.3,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ),

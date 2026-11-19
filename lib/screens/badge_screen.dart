@@ -15,10 +15,7 @@ import 'dashboard_screen.dart';
 class BadgeScreen extends StatefulWidget {
   final Student student;
 
-  const BadgeScreen({
-    super.key,
-    required this.student,
-  });
+  const BadgeScreen({super.key, required this.student});
 
   @override
   State<BadgeScreen> createState() => _BadgeScreenState();
@@ -42,7 +39,6 @@ class _BadgeScreenState extends State<BadgeScreen> {
       }
 
       if (kIsWeb) {
-        // On web, image capture succeeded
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
@@ -52,9 +48,9 @@ class _BadgeScreenState extends State<BadgeScreen> {
           );
         }
       } else {
-        // Save to temporary file, then save via Gal or local storage
         final tempDir = await getTemporaryDirectory();
-        final filePath = '${tempDir.path}/badge_${widget.student.id.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '_')}.png';
+        final filePath =
+            '${tempDir.path}/badge_${widget.student.id.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '_')}.png';
         final file = File(filePath);
         await file.writeAsBytes(bytes);
 
@@ -72,8 +68,7 @@ class _BadgeScreenState extends State<BadgeScreen> {
               ),
             );
           }
-        } catch (galError) {
-          debugPrint('Gal save fallback: $galError');
+        } catch (_) {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
@@ -106,7 +101,9 @@ class _BadgeScreenState extends State<BadgeScreen> {
   @override
   Widget build(BuildContext context) {
     final qrPayload = QrService.generateQrPayload(widget.student);
-    final formattedDate = DateFormat('MMM dd, yyyy • hh:mm a').format(widget.student.registeredAt);
+    final formattedDate = DateFormat(
+      'MMM dd, yyyy • hh:mm a',
+    ).format(widget.student.registeredAt);
 
     return Scaffold(
       backgroundColor: AppColors.primaryBackground,
@@ -114,7 +111,7 @@ class _BadgeScreenState extends State<BadgeScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: const Icon(Icons.arrow_back, color: AppColors.textDark),
           onPressed: () {
             Navigator.pushAndRemoveUntil(
               context,
@@ -126,19 +123,24 @@ class _BadgeScreenState extends State<BadgeScreen> {
         title: const Text(
           'Digital Student ID Badge',
           style: TextStyle(
-            color: Colors.white,
-            fontSize: 17,
-            fontWeight: FontWeight.w700,
+            color: AppColors.textDark,
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
           ),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.home_rounded, color: Colors.white),
+            icon: const Icon(
+              Icons.home_rounded,
+              color: AppColors.primaryButton,
+            ),
             tooltip: 'Home',
             onPressed: () {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (context) => const DashboardScreen()),
+                MaterialPageRoute(
+                  builder: (context) => const DashboardScreen(),
+                ),
                 (route) => false,
               );
             },
@@ -155,18 +157,21 @@ class _BadgeScreenState extends State<BadgeScreen> {
                 controller: _imageController,
                 child: Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 22,
+                  ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF4A2574),
+                    color: AppColors.cardContainer,
                     borderRadius: BorderRadius.circular(28),
                     border: Border.all(
-                      color: Colors.white.withOpacity(0.2),
-                      width: 1.5,
+                      color: AppColors.primaryButton.withValues(alpha: 0.35),
+                      width: 2,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.4),
-                        blurRadius: 20,
+                        color: AppColors.primaryButton.withValues(alpha: 0.12),
+                        blurRadius: 24,
                         offset: const Offset(0, 8),
                       ),
                     ],
@@ -174,7 +179,7 @@ class _BadgeScreenState extends State<BadgeScreen> {
                   child: Column(
                     children: [
                       // School Crest & Header
-                      const SchoolBrandingHeader(compact: true),
+                      const SchoolBrandingHeader(compact: true, onDark: false),
                       const SizedBox(height: 16),
 
                       // Profile Photo
@@ -183,12 +188,18 @@ class _BadgeScreenState extends State<BadgeScreen> {
                         height: 90,
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AppColors.secondaryAccent, width: 2),
+                          borderRadius: BorderRadius.circular(22),
+                          border: Border.all(
+                            color: AppColors.primaryButton,
+                            width: 2.5,
+                          ),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.3),
-                              blurRadius: 8,
+                              color: AppColors.primaryButton.withValues(
+                                alpha: 0.2,
+                              ),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
                             ),
                           ],
                         ),
@@ -204,46 +215,76 @@ class _BadgeScreenState extends State<BadgeScreen> {
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                          letterSpacing: 0.5,
+                          color: AppColors.textDark,
+                          letterSpacing: 0.3,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 4),
 
-                      // Student ID
+                      // Student ID Pill
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
-                          color: AppColors.secondaryAccent.withOpacity(0.15),
+                          color: AppColors.primaryButton.withValues(
+                            alpha: 0.12,
+                          ),
                           borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: AppColors.primaryButton.withValues(
+                              alpha: 0.3,
+                            ),
+                            width: 1,
+                          ),
                         ),
                         child: Text(
                           widget.student.id,
                           style: const TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.secondaryAccent,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.primaryButton,
                             letterSpacing: 1,
                           ),
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 16),
 
                       // Details Grid
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 12,
+                        ),
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.2),
-                          borderRadius: BorderRadius.circular(14),
+                          color: AppColors.cardPastel,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: AppColors.pastelLilac,
+                            width: 1,
+                          ),
                         ),
                         child: Column(
                           children: [
                             _buildInfoRow('Email', widget.student.email),
-                            const Divider(color: Colors.white12, height: 12),
-                            _buildInfoRow('Course & Year', '${widget.student.course} • ${widget.student.yearLevel}'),
-                            const Divider(color: Colors.white12, height: 12),
+                            const Divider(
+                              color: AppColors.pastelLilac,
+                              height: 14,
+                            ),
+                            _buildInfoRow(
+                              'Course & Year',
+                              '${widget.student.course} • ${widget.student.yearLevel}',
+                            ),
+                            const Divider(
+                              color: AppColors.pastelLilac,
+                              height: 14,
+                            ),
                             _buildInfoRow('Section', widget.student.section),
-                            const Divider(color: Colors.white12, height: 12),
+                            const Divider(
+                              color: AppColors.pastelLilac,
+                              height: 14,
+                            ),
                             _buildInfoRow('Date Registered', formattedDate),
                           ],
                         ),
@@ -256,9 +297,15 @@ class _BadgeScreenState extends State<BadgeScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: AppColors.pastelLilac,
+                            width: 1.5,
+                          ),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.2),
+                              color: AppColors.primaryButton.withValues(
+                                alpha: 0.08,
+                              ),
                               blurRadius: 10,
                             ),
                           ],
@@ -268,7 +315,14 @@ class _BadgeScreenState extends State<BadgeScreen> {
                           version: QrVersions.auto,
                           size: 170.0,
                           backgroundColor: Colors.white,
-                          foregroundColor: const Color(0xFF371B54),
+                          eyeStyle: const QrEyeStyle(
+                            eyeShape: QrEyeShape.square,
+                            color: AppColors.primaryButton,
+                          ),
+                          dataModuleStyle: const QrDataModuleStyle(
+                            dataModuleShape: QrDataModuleShape.square,
+                            color: AppColors.textDark,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -297,7 +351,10 @@ class _BadgeScreenState extends State<BadgeScreen> {
                       ? const SizedBox(
                           width: 18,
                           height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
                         )
                       : const Icon(Icons.download_rounded, color: Colors.white),
                   label: Text(
@@ -310,11 +367,13 @@ class _BadgeScreenState extends State<BadgeScreen> {
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primaryButton,
+                    foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    elevation: 4,
+                    elevation: 3,
+                    shadowColor: AppColors.primaryButton.withValues(alpha: 0.4),
                   ),
                 ),
               ),
@@ -326,21 +385,34 @@ class _BadgeScreenState extends State<BadgeScreen> {
                 onPressed: () {
                   Navigator.pushAndRemoveUntil(
                     context,
-                    MaterialPageRoute(builder: (context) => const DashboardScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => const DashboardScreen(),
+                    ),
                     (route) => false,
                   );
                 },
-                icon: const Icon(Icons.arrow_back, size: 18, color: Colors.white70),
+                icon: const Icon(
+                  Icons.arrow_back,
+                  size: 18,
+                  color: AppColors.textDark,
+                ),
                 label: const Text(
                   'Back to Dashboard',
                   style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
+                    color: AppColors.textDark,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 20),
-                  side: BorderSide(color: Colors.white.withOpacity(0.3)),
+                  backgroundColor: AppColors.cardContainer,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 14,
+                    horizontal: 20,
+                  ),
+                  side: const BorderSide(
+                    color: AppColors.pastelLilac,
+                    width: 1.5,
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -358,21 +430,20 @@ class _BadgeScreenState extends State<BadgeScreen> {
     if (widget.student.photoPath.isNotEmpty &&
         !kIsWeb &&
         File(widget.student.photoPath).existsSync()) {
-      return Image.file(
-        File(widget.student.photoPath),
-        fit: BoxFit.cover,
-      );
+      return Image.file(File(widget.student.photoPath), fit: BoxFit.cover);
     }
 
     return Container(
-      color: const Color(0xFF6C5CE7).withOpacity(0.3),
+      color: AppColors.pastelLilac,
       child: Center(
         child: Text(
-          widget.student.firstName.isNotEmpty ? widget.student.firstName[0].toUpperCase() : 'S',
+          widget.student.firstName.isNotEmpty
+              ? widget.student.firstName[0].toUpperCase()
+              : 'S',
           style: const TextStyle(
             fontSize: 36,
             fontWeight: FontWeight.w900,
-            color: Color(0xFF371B54),
+            color: AppColors.primaryButton,
           ),
         ),
       ),
@@ -386,9 +457,9 @@ class _BadgeScreenState extends State<BadgeScreen> {
         Text(
           label,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: 12,
             color: AppColors.textMuted,
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w600,
           ),
         ),
         const SizedBox(width: 8),
@@ -398,8 +469,8 @@ class _BadgeScreenState extends State<BadgeScreen> {
             textAlign: TextAlign.end,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontSize: 12,
-              color: Colors.white,
+              fontSize: 13,
+              color: AppColors.textDark,
               fontWeight: FontWeight.w700,
             ),
           ),

@@ -10,7 +10,8 @@ class CameraModal extends StatefulWidget {
   State<CameraModal> createState() => _CameraModalState();
 }
 
-class _CameraModalState extends State<CameraModal> with SingleTickerProviderStateMixin {
+class _CameraModalState extends State<CameraModal>
+    with SingleTickerProviderStateMixin {
   CameraController? _cameraController;
   List<CameraDescription> _cameras = [];
   bool _isCameraInitialized = false;
@@ -71,7 +72,10 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
       } else {
         // Fallback using image_picker if live controller not ready
         final picker = ImagePicker();
-        final picked = await picker.pickImage(source: ImageSource.camera, maxWidth: 800);
+        final picked = await picker.pickImage(
+          source: ImageSource.camera,
+          maxWidth: 800,
+        );
         if (picked != null && mounted) {
           Navigator.pop(context, picked.path);
         }
@@ -81,7 +85,10 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
       // If camera capture fails (e.g. desktop environment without direct webcam stream), allow file picker
       try {
         final picker = ImagePicker();
-        final picked = await picker.pickImage(source: ImageSource.gallery, maxWidth: 800);
+        final picked = await picker.pickImage(
+          source: ImageSource.gallery,
+          maxWidth: 800,
+        );
         if (picked != null && mounted) {
           Navigator.pop(context, picked.path);
         }
@@ -98,7 +105,10 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
   Future<void> _pickFromGallery() async {
     try {
       final picker = ImagePicker();
-      final picked = await picker.pickImage(source: ImageSource.gallery, maxWidth: 800);
+      final picked = await picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 800,
+      );
       if (picked != null && mounted) {
         Navigator.pop(context, picked.path);
       }
@@ -126,7 +136,7 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.35),
+              color: Colors.black.withValues(alpha: 0.35),
               blurRadius: 25,
               offset: const Offset(0, 10),
             ),
@@ -147,7 +157,7 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF28104E),
+                      color: AppColors.textDark,
                     ),
                   ),
                   IconButton(
@@ -163,10 +173,7 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
               const SizedBox(height: 4),
               Text(
                 'Position your face in the oval for automatic capture',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey.shade600,
-                ),
+                style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
               ),
               const SizedBox(height: 16),
 
@@ -179,7 +186,7 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.2),
+                      color: Colors.black.withValues(alpha: 0.2),
                       blurRadius: 8,
                     ),
                   ],
@@ -194,8 +201,12 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
                         child: FittedBox(
                           fit: BoxFit.cover,
                           child: SizedBox(
-                            width: _cameraController!.value.previewSize?.height ?? 300,
-                            height: _cameraController!.value.previewSize?.width ?? 400,
+                            width:
+                                _cameraController!.value.previewSize?.height ??
+                                300,
+                            height:
+                                _cameraController!.value.previewSize?.width ??
+                                400,
                             child: CameraPreview(_cameraController!),
                           ),
                         ),
@@ -210,7 +221,9 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
                               Icon(
                                 Icons.face_retouching_natural,
                                 size: 54,
-                                color: AppColors.secondaryAccent.withOpacity(0.7),
+                                color: AppColors.secondaryAccent.withValues(
+                                  alpha: 0.7,
+                                ),
                               ),
                               const SizedBox(height: 12),
                               const Text(
@@ -225,7 +238,7 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
                               Text(
                                 'Loading AI Security Protocols...',
                                 style: TextStyle(
-                                  color: Colors.white.withOpacity(0.4),
+                                  color: Colors.white.withValues(alpha: 0.4),
                                   fontSize: 11,
                                 ),
                               ),
@@ -255,7 +268,9 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
                               ),
                             ),
                             border: Border.all(
-                              color: AppColors.primaryButton.withOpacity(0.6 + (_animController.value * 0.4)),
+                              color: AppColors.primaryButton.withValues(
+                                alpha: 0.6 + (_animController.value * 0.4),
+                              ),
                               width: 2,
                             ),
                           ),
@@ -268,9 +283,12 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
                       top: 10,
                       left: 12,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.6),
+                          color: Colors.black.withValues(alpha: 0.6),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: const Text(
@@ -309,9 +327,16 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
                       ? const SizedBox(
                           width: 16,
                           height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
                         )
-                      : const Icon(Icons.camera_alt, color: Colors.white, size: 20),
+                      : const Icon(
+                          Icons.camera_alt,
+                          color: Colors.white,
+                          size: 20,
+                        ),
                   label: Text(
                     _isCapturing ? 'Capturing...' : '📷 Take Photo',
                     style: const TextStyle(
@@ -357,7 +382,11 @@ class _CameraModalState extends State<CameraModal> with SingleTickerProviderStat
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: _pickFromGallery,
-                      icon: const Icon(Icons.photo_library_outlined, size: 16, color: AppColors.primaryButton),
+                      icon: const Icon(
+                        Icons.photo_library_outlined,
+                        size: 16,
+                        color: AppColors.primaryButton,
+                      ),
                       label: const Text(
                         'Upload Image',
                         style: TextStyle(
@@ -389,7 +418,7 @@ class _OvalMaskPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final backgroundPaint = Paint()
-      ..color = Colors.black.withOpacity(0.4)
+      ..color = Colors.black.withValues(alpha: 0.4)
       ..style = PaintingStyle.fill;
 
     final ovalRect = Rect.fromCenter(

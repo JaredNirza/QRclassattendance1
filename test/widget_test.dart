@@ -6,7 +6,7 @@ void main() {
     await tester.pumpWidget(const EduTrackApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Register'), findsOneWidget);
-    expect(find.text('Scanner'), findsOneWidget);
+    expect(find.text('Register Student'), findsOneWidget);
+    expect(find.text('QR Scanner'), findsOneWidget);
   });
 }

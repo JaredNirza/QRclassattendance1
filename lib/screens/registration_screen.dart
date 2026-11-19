@@ -110,7 +110,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     if (!_privacyAccepted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please accept the Data Privacy Consent terms to proceed.'),
+          content: Text(
+            'Please accept the Data Privacy Consent terms to proceed.',
+          ),
           backgroundColor: AppColors.danger,
         ),
       );
@@ -141,7 +143,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Student ${student.fullName} registered successfully!'),
+            content: Text(
+              'Student ${student.fullName} registered successfully!',
+            ),
             backgroundColor: AppColors.success,
           ),
         );
@@ -180,7 +184,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: const Icon(Icons.arrow_back, color: AppColors.textDark),
           onPressed: () => Navigator.pop(context),
         ),
         titleSpacing: 0,
@@ -189,9 +193,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           child: const Text(
             'Back to home',
             style: TextStyle(
-              color: Colors.white,
+              color: AppColors.textDark,
               fontSize: 15,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
@@ -202,12 +206,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           child: Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.cardContainer,
               borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: AppColors.pastelLilac, width: 1.5),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.25),
-                  blurRadius: 15,
+                  color: AppColors.primaryButton.withValues(alpha: 0.08),
+                  blurRadius: 20,
                   offset: const Offset(0, 6),
                 ),
               ],
@@ -222,16 +227,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF28104E),
+                      color: AppColors.textDark,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'Register to receive your digital student ID badge.',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
                   ),
                   const SizedBox(height: 20),
 
@@ -298,7 +300,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       if (!email.contains('@') || !email.contains('.')) {
                         return 'Enter a valid email address';
                       }
-                      if (!email.endsWith('.edu') && !email.endsWith('.edu.ph') && !email.contains('jmc')) {
+                      if (!email.endsWith('.edu') &&
+                          !email.endsWith('.edu.ph') &&
+                          !email.contains('jmc')) {
                         return 'Must be an official student email (@jmc.edu.ph or .edu)';
                       }
                       return null;
@@ -307,10 +311,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   const SizedBox(height: 4),
                   Text(
                     'Must be your official @jmc.edu.ph student email.',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: Colors.grey.shade500,
-                    ),
+                    style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
                   ),
                   const SizedBox(height: 14),
 
@@ -334,17 +335,28 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     children: [
                       ElevatedButton.icon(
                         onPressed: _openCameraModal,
-                        icon: const Icon(Icons.camera_alt, size: 18, color: Colors.white),
+                        icon: const Icon(
+                          Icons.camera_alt,
+                          size: 18,
+                          color: Colors.white,
+                        ),
                         label: Text(
                           _photoPath != null ? 'Retake Photo' : 'Open Camera',
-                          style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.white),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF371B54),
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                          backgroundColor: AppColors.primaryButton,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
                           ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          elevation: 1,
                         ),
                       ),
                       const SizedBox(width: 14),
@@ -357,19 +369,33 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                 width: 44,
                                 height: 44,
                                 color: Colors.grey.shade200,
-                                child: (!kIsWeb && File(_photoPath!).existsSync())
-                                    ? Image.file(File(_photoPath!), fit: BoxFit.cover)
-                                    : const Icon(Icons.face, color: AppColors.primaryButton),
+                                child:
+                                    (!kIsWeb && File(_photoPath!).existsSync())
+                                    ? Image.file(
+                                        File(_photoPath!),
+                                        fit: BoxFit.cover,
+                                      )
+                                    : const Icon(
+                                        Icons.face,
+                                        color: AppColors.primaryButton,
+                                      ),
                               ),
                             ),
                             const SizedBox(width: 8),
-                            const Icon(Icons.check_circle, color: AppColors.success, size: 20),
+                            const Icon(
+                              Icons.check_circle,
+                              color: AppColors.success,
+                              size: 20,
+                            ),
                           ],
                         )
                       else
                         Text(
                           'No photo taken yet',
-                          style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey.shade500,
+                          ),
                         ),
                     ],
                   ),
@@ -378,7 +404,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   // Course Dropdown
                   _buildFieldLabel('Course'),
                   DropdownButtonFormField<String>(
-                    value: _selectedCourse,
+                    initialValue: _selectedCourse,
                     decoration: _inputDecoration(),
                     items: _courses.map((course) {
                       return DropdownMenuItem(
@@ -403,12 +429,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           children: [
                             _buildFieldLabel('Year'),
                             DropdownButtonFormField<String>(
-                              value: _selectedYear,
+                              initialValue: _selectedYear,
                               decoration: _inputDecoration(),
                               items: _yearLevels.map((y) {
                                 return DropdownMenuItem(
                                   value: y,
-                                  child: Text(y, style: const TextStyle(fontSize: 13)),
+                                  child: Text(
+                                    y,
+                                    style: const TextStyle(fontSize: 13),
+                                  ),
                                 );
                               }).toList(),
                               onChanged: (val) {
@@ -427,12 +456,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           children: [
                             _buildFieldLabel('Team / Section'),
                             DropdownButtonFormField<String>(
-                              value: _selectedSection,
+                              initialValue: _selectedSection,
                               decoration: _inputDecoration(),
                               items: _sections.map((s) {
                                 return DropdownMenuItem(
                                   value: s,
-                                  child: Text(s, style: const TextStyle(fontSize: 13)),
+                                  child: Text(
+                                    s,
+                                    style: const TextStyle(fontSize: 13),
+                                  ),
                                 );
                               }).toList(),
                               onChanged: (val) {
@@ -452,9 +484,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF3EDF7),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: Colors.purple.shade100),
+                      color: AppColors.cardPastel,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: AppColors.pastelLilac),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -464,16 +496,16 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF371B54),
+                            color: AppColors.textDark,
                           ),
                         ),
                         const SizedBox(height: 6),
-                        Text(
+                        const Text(
                           'By ticking this box, I give my consent to Jose Maria College Foundation, Inc. (JMCFI) and the College of Information Technology Education (CITE) to collect and process my personal data for classroom attendance, including my name, academic details, and profile photo.',
                           style: TextStyle(
                             fontSize: 11,
                             height: 1.35,
-                            color: Colors.grey.shade700,
+                            color: AppColors.textMuted,
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -502,8 +534,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                     color: _privacyAccepted
-                                        ? const Color(0xFF371B54)
-                                        : Colors.grey.shade600,
+                                        ? AppColors.textDark
+                                        : AppColors.textMuted,
                                   ),
                                 ),
                               ),
@@ -521,13 +553,16 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     child: ElevatedButton(
                       onPressed: _isSubmitting ? null : _submitRegistration,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF6C5CE7),
+                        backgroundColor: AppColors.primaryButton,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
                         ),
                         elevation: 3,
+                        shadowColor: AppColors.primaryButton.withValues(
+                          alpha: 0.4,
+                        ),
                       ),
                       child: _isSubmitting
                           ? const SizedBox(
@@ -565,7 +600,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         style: const TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.w700,
-          color: Color(0xFF28104E),
+          color: AppColors.textDark,
         ),
       ),
     );
@@ -574,24 +609,27 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   InputDecoration _inputDecoration({String? hint}) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: TextStyle(fontSize: 13, color: Colors.grey.shade400),
+      hintStyle: const TextStyle(fontSize: 13, color: AppColors.textSubtle),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       filled: true,
-      fillColor: const Color(0xFFFBFBFD),
+      fillColor: AppColors.primaryBackground,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(color: Colors.grey.shade300),
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: AppColors.pastelLilac),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(color: Colors.grey.shade300),
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: AppColors.pastelLilac),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFF6C5CE7), width: 1.5),
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(
+          color: AppColors.primaryButton,
+          width: 1.8,
+        ),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: AppColors.danger),
       ),
     );

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_project/models/student.dart';
 import 'package:my_project/models/attendance_record.dart';
-import 'package:my_project/services/database_service.dart';
+import 'package:my_project/services/firebase_service.dart';
 import 'package:my_project/services/qr_service.dart';
 import 'package:my_project/providers/attendance_provider.dart';
 

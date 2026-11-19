@@ -4,7 +4,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
 import '../core/configs/theme/app_colors.dart';
 import '../providers/attendance_provider.dart';
-import '../services/database_service.dart';
+import '../services/firebase_service.dart';
 import '../services/qr_service.dart';
 
 class ScannerScreen extends StatefulWidget {
@@ -14,7 +14,8 @@ class ScannerScreen extends StatefulWidget {
   State<ScannerScreen> createState() => _ScannerScreenState();
 }
 
-class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProviderStateMixin {
+class _ScannerScreenState extends State<ScannerScreen>
+    with SingleTickerProviderStateMixin {
   final MobileScannerController _scannerController = MobileScannerController(
     detectionSpeed: DetectionSpeed.normal,
     facing: CameraFacing.back,
@@ -99,7 +100,10 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
               Expanded(
                 child: Text(
                   result.message,
-                  style: const TextStyle(fontWeight: FontWeight.w700, color: Colors.black87),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: Colors.black87,
+                  ),
                 ),
               ),
             ],
@@ -146,10 +150,14 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
+        backgroundColor: AppColors.cardContainer,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text(
           'Manual Student ID Entry',
-          style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.primaryBackground),
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            color: AppColors.textDark,
+          ),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -157,15 +165,27 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
           children: [
             const Text(
               'Enter student ID to manually record attendance:',
-              style: TextStyle(fontSize: 13, color: Colors.black54),
+              style: TextStyle(fontSize: 13, color: AppColors.textMuted),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _manualIdController,
               autofocus: true,
+              style: const TextStyle(color: AppColors.textDark),
               decoration: InputDecoration(
                 hintText: 'e.g., 2026-10492',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                hintStyle: const TextStyle(color: AppColors.textSubtle),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                filled: true,
+                fillColor: AppColors.primaryBackground,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: AppColors.pastelLilac),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: AppColors.primaryButton, width: 1.8),
+                ),
               ),
             ),
           ],
@@ -173,12 +193,15 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: const Text('Cancel', style: TextStyle(color: AppColors.textMuted)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primaryButton,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
             ),
             onPressed: () {
               final id = _manualIdController.text.trim();
@@ -187,7 +210,7 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                 _processScannedCode(id);
               }
             },
-            child: const Text('Submit', style: TextStyle(color: Colors.white)),
+            child: const Text('Confirm Entry', style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -205,9 +228,9 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
             final records = provider.todayRecords;
             return Container(
               height: MediaQuery.of(context).size.height * 0.65,
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
               decoration: const BoxDecoration(
-                color: Colors.white,
+                color: AppColors.cardContainer,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
               ),
               child: Column(
@@ -218,7 +241,7 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                       width: 44,
                       height: 5,
                       decoration: BoxDecoration(
-                        color: Colors.grey.shade300,
+                        color: AppColors.pastelLilac,
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
@@ -235,19 +258,25 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF371B54),
+                              color: AppColors.textDark,
                             ),
                           ),
                           Text(
                             '${records.length} total entries recorded today',
-                            style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textMuted,
+                            ),
                           ),
                         ],
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
-                          color: AppColors.success.withOpacity(0.15),
+                          color: AppColors.successPastel,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
@@ -262,66 +291,81 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                     ],
                   ),
                   const SizedBox(height: 14),
-                  const Divider(height: 1),
+                  const Divider(color: AppColors.pastelLilac, height: 1),
                   const SizedBox(height: 8),
 
                   Expanded(
                     child: records.isEmpty
-                      ? Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.qr_code_2_rounded, size: 54, color: Colors.grey.shade300),
-                              const SizedBox(height: 10),
-                              Text(
-                                'No attendance recorded yet today.',
-                                style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
-                              ),
-                            ],
-                          ),
-                        )
-                      : ListView.separated(
-                          itemCount: records.length,
-                          separatorBuilder: (context, index) => const Divider(height: 1),
-                          itemBuilder: (context, index) {
-                            final rec = records[index];
-                            final timeStr = DateFormat('hh:mm a').format(rec.timestamp);
-                            return ListTile(
-                              contentPadding: const EdgeInsets.symmetric(vertical: 4),
-                              leading: CircleAvatar(
-                                backgroundColor: const Color(0xFF6C5CE7).withValues(alpha: 0.15),
-                                child: const Icon(Icons.check, color: AppColors.primaryButton, size: 18),
-                              ),
-                              title: Text(
-                                rec.studentName,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 14,
-                                  color: AppColors.textDark,
+                        ? const Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.qr_code_2_rounded,
+                                  size: 54,
+                                  color: AppColors.pastelLilac,
                                 ),
-                              ),
-                              subtitle: Text(
-                                'ID: ${rec.studentId} • $timeStr',
-                                style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
-                              ),
-                              trailing: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                decoration: BoxDecoration(
-                                  color: AppColors.success.withValues(alpha: 0.12),
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: const Text(
-                                  'Present',
+                                SizedBox(height: 10),
+                                Text(
+                                  'No attendance recorded yet today.',
                                   style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.success,
+                                    color: AppColors.textMuted,
+                                    fontSize: 13,
                                   ),
                                 ),
-                              ),
-                            );
-                          },
-                        ),
+                              ],
+                            ),
+                          )
+                        : ListView.separated(
+                            itemCount: records.length,
+                            separatorBuilder: (context, index) =>
+                                const Divider(color: AppColors.pastelLilac, height: 1),
+                            itemBuilder: (context, index) {
+                              final rec = records[index];
+                              final timeStr = DateFormat('hh:mm a').format(rec.timestamp);
+                              return ListTile(
+                                contentPadding: const EdgeInsets.symmetric(vertical: 4),
+                                leading: CircleAvatar(
+                                  backgroundColor: AppColors.primaryButton.withValues(alpha: 0.15),
+                                  child: const Icon(
+                                    Icons.check,
+                                    color: AppColors.primaryButton,
+                                    size: 18,
+                                  ),
+                                ),
+                                title: Text(
+                                  rec.studentName,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 14,
+                                    color: AppColors.textDark,
+                                  ),
+                                ),
+                                subtitle: Text(
+                                  'ID: ${rec.studentId} • $timeStr',
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: AppColors.textMuted,
+                                  ),
+                                ),
+                                trailing: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.successPastel,
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: const Text(
+                                    'Present',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.success,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
                   ),
                 ],
               ),
@@ -344,33 +388,49 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
             onDetect: _handleBarcodeCapture,
             errorBuilder: (context, error) {
               return Container(
-                color: const Color(0xFF151022),
+                color: const Color(0xFF1E1729),
                 child: Center(
                   child: Padding(
                     padding: const EdgeInsets.all(24.0),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.camera_alt_outlined, size: 60, color: Colors.white54),
+                        const Icon(
+                          Icons.camera_alt_outlined,
+                          size: 60,
+                          color: AppColors.pastelLilac,
+                        ),
                         const SizedBox(height: 14),
                         const Text(
                           'Camera Scanner Ready',
-                          style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         const SizedBox(height: 8),
                         Text(
                           'Webcam not streaming or permission pending.\nUse Manual Entry below to test scanning immediately.',
                           textAlign: TextAlign.center,
-                          style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 13),
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.7),
+                            fontSize: 13,
+                          ),
                         ),
                         const SizedBox(height: 18),
                         ElevatedButton.icon(
                           onPressed: _showManualEntryDialog,
                           icon: const Icon(Icons.keyboard, color: Colors.white),
-                          label: const Text('Enter Student ID Manually', style: TextStyle(color: Colors.white)),
+                          label: const Text(
+                            'Enter Student ID Manually',
+                            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                          ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.primaryButton,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                           ),
                         ),
                       ],
@@ -422,15 +482,15 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                                   gradient: const LinearGradient(
                                     colors: [
                                       Colors.transparent,
-                                      Color(0xFF6C5CE7),
-                                      Color(0xFFFDF1DC),
-                                      Color(0xFF6C5CE7),
+                                      AppColors.primaryButton,
+                                      AppColors.secondaryAccent,
+                                      AppColors.primaryButton,
                                       Colors.transparent,
                                     ],
                                   ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: const Color(0xFF6C5CE7).withOpacity(0.8),
+                                      color: AppColors.primaryButton.withValues(alpha: 0.8),
                                       blurRadius: 8,
                                       spreadRadius: 2,
                                     ),
@@ -452,7 +512,7 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.7),
+                            color: Colors.black.withValues(alpha: 0.7),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(color: Colors.white24),
                           ),
@@ -483,7 +543,7 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CircleAvatar(
-                    backgroundColor: Colors.black.withOpacity(0.5),
+                    backgroundColor: Colors.black.withValues(alpha: 0.5),
                     child: IconButton(
                       icon: const Icon(Icons.arrow_back, color: Colors.white),
                       onPressed: () => Navigator.pop(context),
@@ -492,7 +552,7 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.5),
+                      color: Colors.black.withValues(alpha: 0.5),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: const Text(
@@ -507,7 +567,7 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                   Row(
                     children: [
                       CircleAvatar(
-                        backgroundColor: Colors.black.withOpacity(0.5),
+                        backgroundColor: Colors.black.withValues(alpha: 0.5),
                         child: IconButton(
                           icon: const Icon(Icons.flash_on, color: Colors.white, size: 20),
                           onPressed: () => _scannerController.toggleTorch(),
@@ -515,7 +575,7 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                       ),
                       const SizedBox(width: 8),
                       CircleAvatar(
-                        backgroundColor: Colors.black.withOpacity(0.5),
+                        backgroundColor: Colors.black.withValues(alpha: 0.5),
                         child: IconButton(
                           icon: const Icon(Icons.flip_camera_ios, color: Colors.white, size: 20),
                           onPressed: () => _scannerController.switchCamera(),
@@ -539,19 +599,25 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                 Expanded(
                   child: ElevatedButton.icon(
                     onPressed: _showManualEntryDialog,
-                    icon: const Icon(Icons.keyboard, color: Color(0xFF371B54), size: 18),
+                    icon: const Icon(
+                      Icons.keyboard,
+                      color: AppColors.textDark,
+                      size: 18,
+                    ),
                     label: const Text(
                       'Enter ID',
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF371B54),
+                        color: AppColors.textDark,
                         fontSize: 13,
                       ),
                     ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.secondaryAccent,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
                     ),
                   ),
                 ),
@@ -561,7 +627,11 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                 Expanded(
                   child: ElevatedButton.icon(
                     onPressed: _showRecentScansModal,
-                    icon: const Icon(Icons.history_rounded, color: Colors.white, size: 18),
+                    icon: const Icon(
+                      Icons.history_rounded,
+                      color: Colors.white,
+                      size: 18,
+                    ),
                     label: Consumer<AttendanceProvider>(
                       builder: (context, provider, child) {
                         return Text(
@@ -576,8 +646,11 @@ class _ScannerScreenState extends State<ScannerScreen> with SingleTickerProvider
                     ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primaryButton,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
                     ),
                   ),
                 ),
@@ -598,7 +671,7 @@ class _ScannerOverlayPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final backgroundPaint = Paint()
-      ..color = Colors.black.withOpacity(0.65)
+      ..color = Colors.black.withValues(alpha: 0.65)
       ..style = PaintingStyle.fill;
 
     final center = Offset(size.width / 2, size.height / 2);

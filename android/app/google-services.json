@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "420443076066",
+    "project_id": "edutrack-attendance-a36a4",
+    "storage_bucket": "edutrack-attendance-a36a4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:420443076066:android:fd1abfdee8ad819cbb75bb",
+        "android_client_info": {
+          "package_name": "com.edutrack.attendance"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "420443076066-tvlt1aei1vmld03h3253853ebokkh05n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAhHJQNPSA2C3Jn2pmmuLTbiNjHkJVGSk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "420443076066-tvlt1aei1vmld03h3253853ebokkh05n.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
