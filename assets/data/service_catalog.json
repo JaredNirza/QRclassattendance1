@@ -1,0 +1,44 @@
+[
+  {
+    "id": "SRV-101",
+    "name": "Student Smart ID Replacement",
+    "category": "Student Services",
+    "price": 200.00,
+    "description": "Re-issuance of an official RFID and QR-enabled student identification card with full campus laboratory access."
+  },
+  {
+    "id": "SRV-102",
+    "name": "Campus Wi-Fi Priority Setup",
+    "category": "IT Support",
+    "price": 0.00,
+    "description": "Assisted configuration and certificate installation for secure campus wireless network access on laptops and mobile devices."
+  },
+  {
+    "id": "SRV-103",
+    "name": "CITE Official Lanyard & Card Holder",
+    "category": "Merchandise",
+    "price": 150.00,
+    "description": "Durable sublimation-printed department lanyard paired with a clear protective horizontal ID badge case."
+  },
+  {
+    "id": "SRV-104",
+    "name": "Computer Lab Locker Rental",
+    "category": "Facility Rental",
+    "price": 100.00,
+    "description": "Single-semester secure locker rental with keycard access located outside the main IT computer laboratories."
+  },
+  {
+    "id": "SRV-105",
+    "name": "Official Transcript & Certification",
+    "category": "Academic Records",
+    "price": 250.00,
+    "description": "Sealed registrar processing for certified academic records, good moral certificates, and enrollment verification."
+  },
+  {
+    "id": "SRV-106",
+    "name": "CITE Department Polo Shirt",
+    "category": "Apparel",
+    "price": 450.00,
+    "description": "Breathable honeycomb cotton department polo shirt featuring an embroidered College of Information Technology Education emblem."
+  }
+]

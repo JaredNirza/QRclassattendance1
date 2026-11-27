@@ -60,6 +60,7 @@ flutter:
     - assets/fonts/
     - assets/vectors/
     - assets/images/
+    - assets/data/
 
   fonts:
     - family: CircularStd
